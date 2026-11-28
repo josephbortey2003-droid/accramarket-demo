@@ -5,263 +5,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Accra African International Market | African Groceries on Cleveland Ave · Columbus, OH</title>
-<meta name="description" content="Accra African International Market, 5266 Cleveland Ave, Columbus OH 43231. African groceries: fresh produce, fresh chicken, rice and Ghanaian favourites. 4.5 on Google from 124 reviews. Clean, organized and easy to shop. Call or WhatsApp 614-899-0843.">
+<meta name="description" content="Accra African International Market, 5266 Cleveland Ave, Columbus OH 43231. Fresh produce, fresh chicken, rice and Ghanaian favourites like Kingsbite and shito. 4.5 on Google from 124 reviews. Call or WhatsApp 614-899-0843.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Lexend+Deca:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Accra African International Market: no website or socials found (Google, Yelp, Maps checked). Brand from THEIR
-   storefront: the white sign with red slab capitals "ACCRA INT'L MARKET", the black-and-white checkered floor,
-   produce crates. Structure (new): the sign itself as the hero (red letters light up), "on the shelves" as
-   shelf-edge price labels with their photos, reviews on the checkered floor, a shopping-list builder that asks
-   "is it in stock?" on WhatsApp. Only items seen in their photos or named in reviews are listed.
-   Alfa Slab One + Lexend Deca. */
-:root { --red: #c4161c; --red-d: #8f0f13; --ink: #161616; --paper: #fffdf8; --cream: #f6f1e6; --green: #1b7a3e; --gold: #f2b705;
-  --mute: #5e5a55; --slab: "Alfa Slab One", Rockwell, serif; --sans: "Lexend Deca", system-ui, sans-serif; }
+/* Accra African International Market, v2 "THE RECEIPT" (Nov 28).
+   Architecture: no top nav, no stacked sections. The page IS a till receipt printing out of a register at the checkout,
+   over a moving conveyor belt. Shelves = receipt line items, reviews = "customer comments", rating = the total,
+   barcode = call the store. Navigation = a bottom dock (Call / Text / Directions). Motion = line-by-line thermal
+   printing (CSS + IntersectionObserver, no GSAP). Brand: their red lit storefront sign (Alfa Slab One). */
+:root { --red: #c4161c; --red-d: #8f0f13; --belt: #1b1b1d; --paper: #fbfaf5; --ink: #222; --fade: #6b6b6b;
+  --mono: "Courier Prime", "Courier New", monospace; --sign: "Alfa Slab One", Georgia, serif; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); font: 400 16px/1.5 var(--mono); background-color: var(--belt); overflow-x: clip;
+  /* the checkout conveyor belt: rubber ribs that keep moving toward the cashier */
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 3px, transparent 3px 26px),
+    linear-gradient(90deg, #0e0e0f 0 7%, transparent 7% 93%, #0e0e0f 93%);
+  animation: belt 2.4s linear infinite; }
+@keyframes belt { to { background-position: 0 26px, 0 0; } }
 a { color: inherit; }
-.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
-h1, h2, h3 { font-family: var(--slab); font-weight: 400; }
-.kick { font: 700 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--red); }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; background: var(--red); color: #fff; text-decoration: none; font: 700 15.5px/1 var(--sans);
-  border: 2px solid var(--red); border-radius: 10px; cursor: pointer; }
-.btn:hover { background: var(--red-d); }
-.btn.line { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn.green { background: var(--green); border-color: var(--green); }
 
-nav.top { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 3px solid var(--red); }
-nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 12px; }
-.brand { text-decoration: none; font: 400 20px/1 var(--slab); color: var(--red); letter-spacing: .02em; }
-.brand small { display: block; font: 700 10px/1 var(--sans); letter-spacing: .22em; color: var(--mute); margin-top: 5px; }
-.links { display: flex; gap: 24px; font: 500 15px var(--sans); }
-.links a { text-decoration: none; } .links a:hover { color: var(--red); }
-.menu-btn { display: none; white-space: nowrap; background: var(--red); color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; font: 700 14px var(--sans); cursor: pointer; }
-.drawer { display: none; }
+/* the till: sign on top, then the printer slot the receipt comes out of */
+.till { position: relative; width: min(560px, 100% - 24px); margin: 34px auto 0; background: linear-gradient(180deg, #3a3a3e, #26262a);
+  border-radius: 26px 26px 10px 10px; padding: 22px 22px 0; box-shadow: 0 30px 60px -20px #000, inset 0 2px 0 rgba(255,255,255,.12); }
+.sign { background: var(--red); border-radius: 14px; padding: 16px 12px 14px; text-align: center; color: #fff;
+  box-shadow: 0 0 0 4px #5e0b0e, 0 0 40px rgba(255,60,60,.45), inset 0 0 30px rgba(0,0,0,.25); }
+.sign b { display: block; font: 400 clamp(26px, 6.4vw, 40px)/1.05 var(--sign); letter-spacing: .03em; text-shadow: 0 0 12px rgba(255,220,200,.8); }
+.sign small { display: block; font: 700 12px var(--mono); letter-spacing: .3em; margin-top: 8px; color: #ffe6b0; }
+.open { position: absolute; right: -8px; top: -14px; transform: rotate(8deg); background: #111; color: #ff4f9a; border: 2px solid #ff4f9a;
+  border-radius: 10px; padding: 4px 10px; font: 700 15px var(--mono); letter-spacing: .2em; text-shadow: 0 0 8px #ff4f9a; box-shadow: 0 0 14px rgba(255,79,154,.6);
+  animation: flick 5s infinite; }
+@keyframes flick { 0%,92%,100% { opacity: 1; } 93% { opacity: .2; } 95% { opacity: 1; } 96% { opacity: .35; } }
+.screen { margin: 18px auto 0; width: 70%; background: #0d2a1b; color: #7dff9e; border-radius: 8px; padding: 8px 12px; font: 700 15px var(--mono);
+  display: flex; justify-content: space-between; box-shadow: inset 0 0 12px #000; }
+.slot { height: 16px; margin: 20px -6px 0; background: #0c0c0d; border-radius: 8px 8px 0 0; box-shadow: inset 0 4px 6px #000; }
 
-/* HERO: the storefront at golden hour; their sign rebuilt and lit */
-.hero { position: relative; overflow: hidden; padding: 60px 0 0; background: linear-gradient(180deg, #5fa8e8 0%, #a6d1f5 55%, #e9f3fb 100%); }
-.hero::before { content: ""; position: absolute; left: -10%; right: -10%; top: 30px; height: 120px;
-  background: radial-gradient(ellipse 120px 40px at 15% 50%, #fff 60%, transparent 62%), radial-gradient(ellipse 160px 46px at 70% 30%, #fff 60%, transparent 62%),
-    radial-gradient(ellipse 90px 30px at 88% 70%, rgba(255,255,255,.9) 60%, transparent 62%); animation: drift 60s linear infinite; }
-@keyframes drift { to { transform: translateX(10%); } }
-.facade { position: relative; margin-top: 30px; background: #ede7da; border-top: 14px solid #cfc6b4; padding: 34px 0 0;
-  background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 2px, transparent 2px 120px); }
-.sign { position: relative; max-width: 900px; margin: 0 auto; background: #fff; border: 6px solid #d9d2c3; border-radius: 6px; padding: 26px 30px 18px; text-align: center;
-  box-shadow: 0 20px 40px -24px rgba(0,0,0,.55); transform: perspective(900px) rotateX(6deg); }
-.sign .big { font: 400 clamp(40px, 7.4vw, 96px)/.95 var(--slab); color: var(--red); letter-spacing: .02em; text-shadow: 0 0 0 transparent; }
-.sign .big span { display: inline-block; }
-.sign .big .w { display: inline-block; white-space: nowrap; font-weight: 400; }
-.sign .small { font: 700 clamp(12px, 1.6vw, 17px) var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); margin-top: 8px; }
-.sign.lit .big span { color: #ff2a22; text-shadow: 0 0 18px rgba(255,60,40,.55); }
-.storefront { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: end; margin-top: 36px; }
-.window { position: relative; border: 10px solid #3a3a3a; border-bottom: 0; background: #222; height: 330px; overflow: hidden; }
-.window img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
-.window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.28) 0 18%, transparent 18% 40%, rgba(255,255,255,.12) 40% 44%, transparent 44%); }
-.window .open { position: absolute; right: 14px; top: 14px; background: var(--red); color: #fff; font: 400 18px var(--slab); padding: 6px 12px; border-radius: 6px; box-shadow: 0 0 18px rgba(255,40,30,.7); }
-.pitch { padding-bottom: 40px; }
-.pitch h1 { margin: 10px 0 14px; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.05; }
-.pitch h1 q { quotes: "“" "”"; color: var(--red); }
-.pitch p { color: var(--mute); font-size: 18px; margin: 0 0 24px; }
-.pitch small { display: block; margin-top: 10px; color: var(--mute); }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.curb { height: 30px; background: linear-gradient(#9b958a 0 8px, #6f6a62 8px 12px, #4b4845 12px); }
+/* the receipt */
+.receipt { position: relative; display: block; width: min(500px, 100% - 44px); margin: -6px auto 0; background-color: var(--paper); padding: 26px 26px 44px;
+  background-image: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1.2px); background-size: 4px 4px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; }
+.c { text-align: center; }
+.big { font-weight: 700; font-size: 19px; letter-spacing: .04em; }
+.rule { border: 0; border-top: 2px dashed #999; margin: 14px 0; }
+.rule.eq { border-top: 3px double #777; }
+.row { display: flex; gap: 8px; align-items: baseline; }
+.row .dots { flex: 1; border-bottom: 2px dotted #aaa; transform: translateY(-4px); min-width: 16px; }
+.row .r { text-align: right; }
+.hd { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; letter-spacing: .12em; color: var(--fade); }
+.item { margin: 14px 0 18px; }
+.item .n { font-weight: 700; }
+.item .note { color: var(--fade); font-size: 14px; padding-left: 34px; }
+.thermal { display: block; margin: 10px 0 0 34px; width: calc(100% - 34px); height: 130px; object-fit: cover; border-radius: 2px;
+  filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: multiply; transition: filter .4s; cursor: zoom-in; }
+.thermal.col { filter: none; mix-blend-mode: normal; }
+.tip { font-size: 12px; color: var(--fade); text-align: center; font-style: italic; }
+.total { font-size: 24px; font-weight: 700; }
+.comment { margin: 12px 0; padding-left: 16px; text-indent: -16px; }
+.comment::before { content: "* "; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tags span { border: 1.5px solid #555; padding: 2px 8px; font-size: 13px; }
+.stamp { position: absolute; right: 16px; top: 47%; transform: rotate(-14deg); border: 4px double var(--red); color: var(--red); padding: 6px 12px;
+  font: 400 19px/1.05 var(--sign); text-align: center; opacity: .75; mix-blend-mode: multiply; pointer-events: none; z-index: 2; }
+.coupon { margin: 18px 0; border: 2px dashed #777; padding: 14px; position: relative; }
+.coupon::before { content: "✂"; position: absolute; left: -12px; top: -14px; background: var(--paper); font-size: 18px; }
+.coupon b { display: block; font-size: 17px; }
+.barcode { display: block; margin: 22px auto 6px; width: 84%; text-decoration: none; text-align: center; }
+.barcode svg { width: 100%; height: 70px; display: block; }
+.barcode span { font-size: 13px; letter-spacing: .35em; }
+.thanks { font: 400 22px var(--sign); color: var(--red); letter-spacing: .04em; }
 
-/* SHELVES: shelf-edge price labels on a metal shelving texture */
-.shelves { position: relative; padding: 90px 0; background-color: #eef0ee;
-  background-image: repeating-linear-gradient(0deg, transparent 0 230px, #b8bdb9 230px 238px, #9aa09c 238px 244px), radial-gradient(circle, rgba(0,0,0,.08) 1.5px, transparent 2px);
-  background-size: 100% 244px, 22px 22px; }
-.shelves h2, .why h2, .list h2, .visit h2 { margin: 12px 0 10px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; }
-.shelves .lead { color: var(--mute); max-width: 34em; }
-.items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 36px; }
-.item { background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 16px 30px -20px rgba(0,0,0,.5); }
-.item img { width: 100%; height: 210px; object-fit: cover; display: block; }
-.talker { position: relative; background: var(--gold); padding: 14px 16px 16px; border-top: 4px solid var(--ink); }
-.talker::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 10px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px); opacity: .5; }
-.talker h3 { margin: 0 0 4px; font-size: 22px; }
-.talker p { margin: 0; font-size: 14.5px; color: #3a3320; }
+/* print-out reveal: each .p line types out as it reaches the slot */
+.js .p { clip-path: inset(0 100% 0 0); }
+.js .p.on { animation: print .4s steps(14, end) forwards; }
+@keyframes print { to { clip-path: inset(0 0 0 0); } }
 
-/* WHY: reviews on their black-and-white checkered floor */
-.why { position: relative; padding: 90px 0; color: #fff; background-color: #111;
-  background-image: conic-gradient(#f4f1ea 25%, #1d1d1d 0 50%, #f4f1ea 0 75%, #1d1d1d 0); background-size: 90px 90px; }
-.why::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,.92), rgba(17,17,17,.78)); }
-.why .wrap { position: relative; }
-.why .kick { color: var(--gold); }
-.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
-.q { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 22px 24px; border-left: 8px solid var(--red); }
-.q p { margin: 0 0 10px; font-size: 18px; }
-.q b { font: 700 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.chips span { border: 1.5px solid rgba(255,255,255,.5); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
-
-/* LIST: a lined notepad on kraft paper */
-.list { padding: 90px 0; background-color: #d9c4a0;
-  background-image: repeating-linear-gradient(0deg, rgba(120,90,50,.1) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 2px, transparent 2px 8px); }
-.list .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
-.list p { color: #3d2f1c; }
-.pad { background: #fffef6; border-radius: 4px; padding: 30px 30px 26px 60px; position: relative; box-shadow: 0 30px 50px -28px rgba(0,0,0,.55);
-  background-image: linear-gradient(90deg, transparent 44px, rgba(196,22,28,.5) 44px 46px, transparent 46px), repeating-linear-gradient(transparent 0 33px, rgba(70,120,190,.25) 33px 34px); }
-.pad h3 { margin: 0 0 12px; font-size: 26px; }
-.pad .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
-.pad label { display: flex; align-items: center; gap: 10px; height: 34px; font-size: 16px; cursor: pointer; }
-.pad input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--red); }
-.pad textarea, .pad input[type=text] { width: 100%; font: 400 16px var(--sans); border: 0; border-bottom: 2px solid #cfc3a5; background: transparent; padding: 8px 2px; margin-top: 8px; }
-.pad .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
-.pad select { font: 400 15px var(--sans); padding: 8px; border: 2px solid #cfc3a5; border-radius: 8px; background: #fff; }
-
-/* VISIT */
-.visit { padding: 90px 0; background-color: var(--red); color: #fff;
-  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px); }
-.visit .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; }
-.visit .kick { color: var(--gold); }
-.visit dl { display: grid; gap: 14px; margin: 20px 0 26px; }
-.visit dt { font: 700 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #ffd9d6; }
-.visit dd { margin: 4px 0 0; font-size: 18px; }
-.visit dd a { text-decoration: none; border-bottom: 2px solid var(--gold); }
-.visit iframe { width: 100%; height: 320px; border: 6px solid #fff; border-radius: 10px; display: block; }
-footer { background: var(--ink); color: #bdb7ad; padding: 30px 0; font-size: 14.5px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-@media (max-width: 900px) {
-  .links, nav.top .btn { display: none; } .menu-btn { display: inline-block; }
-  .drawer.open { display: grid; position: fixed; inset: 69px 0 auto 0; z-index: 29; background: var(--paper); border-bottom: 3px solid var(--red); padding: 8px 20px 18px; }
-  .drawer a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid #eee5d3; font: 400 20px var(--slab); }
-  .storefront, .list .grid, .visit .grid { grid-template-columns: 1fr; gap: 28px; }
-  .window { height: 230px; order: 2; }
-  .items { grid-template-columns: 1fr 1fr; } .quotes { grid-template-columns: 1fr; }
-  .pad { padding-left: 54px; } .pad .opts { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) { .items { grid-template-columns: 1fr; } .pad .row { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+/* bottom dock */
+.dock { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; display: flex; gap: 6px; padding: 6px;
+  background: rgba(20,20,22,.94); border: 1px solid #444; border-radius: 16px; box-shadow: 0 14px 30px -10px #000; }
+.dock a { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 86px; padding: 8px 10px; border-radius: 11px;
+  color: #fff; text-decoration: none; font: 700 12px var(--mono); letter-spacing: .12em; }
+.dock a b { font-size: 20px; line-height: 1; }
+.dock a.call { background: var(--red); }
+.dock a:hover { background: #333; } .dock a.call:hover { background: var(--red-d); }
+.spacer { height: 110px; }
+@media (max-width: 420px) { .receipt { padding: 22px 16px 40px; } .dock a { min-width: 74px; } .thermal { margin-left: 0; width: 100%; } .item .note { padding-left: 0; } .stamp { right: 6px; font-size: 15px; } }
+body .jb-credit { padding-bottom: 100px !important; }
+@media (prefers-reduced-motion: reduce) { body, .open { animation: none; } .js .p { clip-path: none; } .js .p.on { animation: none; } }
 </style>
 <style>body{margin:0}</style>
 </head>
 <body>
 
-<nav class="top"><div class="wrap">
-  <a class="brand" href="#top">ACCRA INT'L MARKET<small>African groceries · Columbus</small></a>
-  <div class="links"><a href="#shelves">On the shelves</a><a href="#why">Reviews</a><a href="#list">Shopping list</a><a href="#visit">Visit</a></div>
-  <a class="btn" href="#list">Check if it's in stock</a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">☰ Menu</button>
-</div></nav>
-<div class="drawer" id="drawer"><a href="#shelves">On the shelves</a><a href="#why">Reviews</a><a href="#list">Shopping list</a><a href="#visit">Visit</a></div>
+<div class="till">
+  <div class="open" aria-hidden="true">OPEN</div>
+  <div class="sign"><b>ACCRA AFRICAN</b><b>INT'L MARKET</b><small>AFRICAN GROCERIES · COLUMBUS</small></div>
+  <div class="screen" aria-hidden="true"><span id="clock">--:--</span><span>LANE 1</span></div>
+  <div class="slot" aria-hidden="true"></div>
+</div>
 
-<header class="hero" id="top">
-  <div class="facade">
-    <div class="wrap">
-      <div class="sign" id="sign" aria-label="Accra International Market, 5266 Cleveland Ave">
-        <div class="big" id="signBig">ACCRA INT'L MARKET</div>
-        <div class="small">5266 Cleveland Ave · African groceries</div>
-      </div>
-      <div class="storefront">
-        <div class="pitch">
-          <div class="kick">Accra African International Market · Columbus, OH</div>
-          <h1><q>I go here for all my local food supply.</q></h1>
-          <p>Fresh produce, fresh chicken, rice and Ghanaian favourites, in a store shoppers call clean, organized and easy to get around.</p>
-          <div class="ctas"><a class="btn" href="#list">Check if it's in stock →</a><a class="btn line" href="#visit">Get directions</a></div>
-          <small>★ 4.5 from 124 Google reviews</small>
-        </div>
-        <div class="window"><img src="img/inside.jpg" alt="Inside Accra African International Market: aisles of groceries on a checkered floor"><span class="open">OPEN</span></div>
-      </div>
-    </div>
-    <div class="curb" aria-hidden="true"></div>
+<main class="receipt" id="receipt">
+  <div class="stamp" aria-hidden="true">CLEAN &amp;<br>ORGANIZED</div>
+  <h1 class="c p big" style="margin:0">ACCRA AFRICAN INTERNATIONAL MARKET</h1>
+  <div class="c p">5266 CLEVELAND AVE</div>
+  <div class="c p">COLUMBUS, OH 43231</div>
+  <div class="c p">TEL 614-899-0843</div>
+  <div class="c p" id="date">&nbsp;</div>
+  <hr class="rule">
+  <div class="p"><b>CASHIER:</b> "very helpful and kind"</div>
+  <hr class="rule">
+  <div class="hd p"><span>QTY ITEM</span><span>WHERE</span></div>
+
+  <div class="item">
+    <div class="row p"><span class="n">1&nbsp; FRESH PRODUCE</span><span class="dots"></span><span class="r">fresh</span></div>
+    <div class="note p">yams, root veg, cabbage, pumpkin</div>
+    <img class="thermal p" src="img/produce.jpg" alt="Fresh yams, root vegetables, cabbage and pumpkins in the store" loading="lazy">
   </div>
-</header>
-
-<section class="shelves" id="shelves"><div class="wrap">
-  <div class="kick">On the shelves</div>
-  <h2>What you'll find inside</h2>
-  <p class="lead">A few things from the store's own photos and reviews. Ask on WhatsApp for anything else on your list.</p>
-  <div class="items">
-    <div class="item"><img src="img/produce.jpg" alt="Fresh yams, root vegetables, cabbage and pumpkins" loading="lazy"><div class="talker"><h3>Fresh produce</h3><p>Yams, root vegetables, cabbage and pumpkin</p></div></div>
-    <div class="item"><img src="img/chicken.jpg" alt="Fresh chicken in the store's chiller" loading="lazy"><div class="talker"><h3>Fresh chicken</h3><p>From the chiller</p></div></div>
-    <div class="item"><img src="img/rice.jpg" alt="Bags of rice on the shelf" loading="lazy"><div class="talker"><h3>Rice &amp; staples</h3><p>Bags of rice and pantry staples</p></div></div>
-    <div class="item"><img src="img/kingsbite.jpg" alt="Kingsbite milk chocolate from Ghana" loading="lazy"><div class="talker"><h3>Taste of home</h3><p>Ghana favourites like Kingsbite and shito</p></div></div>
+  <div class="item">
+    <div class="row p"><span class="n">1&nbsp; FRESH CHICKEN</span><span class="dots"></span><span class="r">chiller</span></div>
+    <img class="thermal p" src="img/chicken.jpg" alt="Fresh chicken in the store's chiller" loading="lazy">
   </div>
-</div></section>
-
-<section class="why" id="why"><div class="wrap">
-  <div class="kick">Reviews</div>
-  <h2>Why shoppers come back</h2>
-  <div class="quotes">
-    <div class="q"><p>"Great service. Fresh produce. Store is not congested like other african stores. I personally prefer that"</p><b>Google review</b></div>
-    <div class="q"><p>"Great prices and products always in stock. The cashier lady was very helpful and kind."</p><b>Google review</b></div>
-    <div class="q"><p>"I go here for all my local food supply. It's the best for me."</p><b>Google review</b></div>
-    <div class="q"><p>"Clean and organized"</p><b>Google review</b></div>
+  <div class="item">
+    <div class="row p"><span class="n">1&nbsp; RICE &amp; STAPLES</span><span class="dots"></span><span class="r">aisle</span></div>
+    <div class="note p">bags of rice, pantry staples</div>
+    <img class="thermal p" src="img/rice.jpg" alt="Bags of rice on the shelf" loading="lazy">
   </div>
-  <div class="chips"><span>Cleanliness · 6 reviews</span><span>Grocery · 5 reviews</span><span>Selection</span><span>Local food</span><span>Affordable items</span></div>
-</div></section>
-
-<section class="list" id="list"><div class="wrap grid">
-  <div>
-    <div class="kick" style="color:var(--red-d)">Before you drive over</div>
-    <h2>Check your list on WhatsApp</h2>
-    <p>Tick what you need, add anything else, and send it. The store can tell you what's in stock before you come, or if you're picking up.</p>
+  <div class="item">
+    <div class="row p"><span class="n">1&nbsp; TASTE OF HOME</span><span class="dots"></span><span class="r">shelf</span></div>
+    <div class="note p">Ghana favourites: Kingsbite, shito</div>
+    <img class="thermal p" src="img/kingsbite.jpg" alt="Kingsbite milk chocolate from Ghana" loading="lazy">
   </div>
-  <form class="pad" id="pad">
-    <h3>My shopping list</h3>
-    <div class="opts">
-      <label><input type="checkbox" value="Yam">Yam</label><label><input type="checkbox" value="Fresh chicken">Fresh chicken</label>
-      <label><input type="checkbox" value="Rice">Rice</label><label><input type="checkbox" value="Shito">Shito</label>
-      <label><input type="checkbox" value="Kingsbite chocolate">Kingsbite chocolate</label><label><input type="checkbox" value="Fresh vegetables">Fresh vegetables</label>
-    </div>
-    <textarea name="other" rows="2" placeholder="Anything else? e.g. gari, palm oil, plantain..."></textarea>
-    <div class="row"><select name="when"><option>I'm coming today</option><option>I'm coming this week</option><option>I'd like to pick up</option></select><input type="text" name="n" placeholder="Your name" required></div>
-    <button class="btn green" type="submit" style="margin-top:16px">Send my list on WhatsApp →</button>
-  </form>
-</div></section>
+  <p class="tip p">(tap a picture to print it in colour)</p>
 
-<section class="visit" id="visit"><div class="wrap grid">
-  <div>
-    <div class="kick">Visit</div>
-    <h2>5266 Cleveland Ave</h2>
-    <dl>
-      <div><dt>Address</dt><dd>5266 Cleveland Ave, Columbus, OH 43231</dd></div>
-      <div><dt>Call / WhatsApp</dt><dd><a href="tel:+16148990843">614-899-0843</a></dd></div>
-      <div><dt>Hours</dt><dd>Message or call for today's hours</dd></div>
-    </dl>
-    <a class="btn line" style="color:#fff;border-color:#fff" href="https://www.google.com/maps/dir/?api=1&destination=Accra+African+International+Market+5266+Cleveland+Ave+Columbus+OH" target="_blank" rel="noopener">Get directions →</a>
-  </div>
-  <iframe loading="lazy" title="Map: 5266 Cleveland Ave, Columbus" src="https://www.google.com/maps?q=40.0770675,-82.9512712&z=16&output=embed"></iframe>
-</div></section>
+  <hr class="rule">
+  <div class="row p"><span>CLEANLINESS</span><span class="dots"></span><span class="r">6 reviews</span></div>
+  <div class="row p"><span>GROCERY</span><span class="dots"></span><span class="r">5 reviews</span></div>
+  <div class="row p"><span>SELECTION</span><span class="dots"></span><span class="r">✓</span></div>
+  <div class="row p"><span>LOCAL FOOD</span><span class="dots"></span><span class="r">✓</span></div>
+  <div class="row p"><span>AFFORDABLE ITEMS</span><span class="dots"></span><span class="r">✓</span></div>
+  <hr class="rule eq">
+  <div class="row p total"><span>TOTAL</span><span class="dots"></span><span class="r">4.5 ★</span></div>
+  <div class="row p"><span>FROM</span><span class="dots"></span><span class="r">124 Google reviews</span></div>
+  <hr class="rule eq">
 
-<footer><div class="wrap"><div>© Accra African International Market · Columbus, OH</div><div>5266 Cleveland Ave · 614-899-0843</div></div></footer>
+  <div class="p"><b>CUSTOMER COMMENTS</b></div>
+  <div class="comment p">"Great service. Fresh produce. Store is not congested like other african stores. I personally prefer that"</div>
+  <div class="comment p">"Great prices and products always in stock. The cashier lady was very helpful and kind."</div>
+  <div class="comment p">"I go here for all my local food supply. It's the best for me."</div>
+  <div class="comment p">"Clean and organized"</div>
+
+  <div class="coupon p"><b>BEFORE YOU DRIVE OVER</b>Text the store to check something is in stock, or to pick up.
+    <div class="tags"><span>yam</span><span>chicken</span><span>rice</span><span>shito</span><span>Kingsbite</span></div></div>
+
+  <a class="barcode p" href="tel:+16148990843" aria-label="Call the store, 614-899-0843">
+    <svg id="bars" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span>6148990843</span></a>
+  <div class="c p" style="font-size:12px;color:var(--fade)">(tap the barcode to call)</div>
+  <hr class="rule">
+  <div class="c p thanks">THANK YOU · COME AGAIN</div>
+  <div class="c p" style="font-size:12px;color:var(--fade)">© Accra African International Market · Columbus, OH</div>
+</main>
+<div class="spacer"></div>
+
+<nav class="dock" aria-label="Contact the store">
+  <a class="call" href="tel:+16148990843"><b>☎</b>CALL</a>
+  <a href="https://wa.me/16148990843?text=Hello%20Accra%20Market!%20Do%20you%20have%20" target="_blank" rel="noopener"><b>✉</b>TEXT</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=5266+Cleveland+Ave+Columbus+OH+43231" target="_blank" rel="noopener"><b>➜</b>DIRECTIONS</a>
+</nav>
 
 <script>
 (function () {
-  const WA = '16148990843', $ = id => document.getElementById(id);
-  const mb = $('menuBtn'), dr = $('drawer');
-  mb.addEventListener('click', () => { const o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-  dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { dr.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
-  // the sign's letters, so they can light up one by one
-  const big = $('signBig'); big.innerHTML = big.textContent.split(' ').map(w => `<b class="w">${[...w].map(c => `<span>${c}</span>`).join('')}</b>`).join(' ');
-  $('pad').addEventListener('submit', e => {
-    e.preventDefault(); const f = e.target;
-    const items = [...f.querySelectorAll('input[type=checkbox]:checked')].map(i => '- ' + i.value);
-    if (f.other.value.trim()) items.push('- ' + f.other.value.trim());
-    const t = `Hello Accra International Market! Is this in stock?\n${items.join('\n') || '- (my list)'}\n${f.when.value}\nName: ${f.n.value}`;
-    window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(t), '_blank');
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script>
-(function () {
-  const sign = document.getElementById('sign');
-  if (!window.gsap) { sign.classList.add('lit'); return; }
-  gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: reduce)", () => sign.classList.add('lit'));
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    // the sign switches on letter by letter, then the window and copy arrive
-    gsap.from('#signBig span', { opacity: .15, duration: .08, stagger: .06, delay: .3, onComplete: () => sign.classList.add('lit') });
-    gsap.from('.pitch > *', { y: 20, opacity: 0, duration: .6, stagger: .1, delay: 1.4 });
-    gsap.from('.window', { y: 40, opacity: 0, duration: .8, delay: 1.2 });
-    gsap.from('.item', { y: 40, opacity: 0, duration: .6, stagger: .12, scrollTrigger: { trigger: '.items', start: 'top 85%', once: true } });
-    gsap.from('.q', { y: 30, opacity: 0, duration: .6, stagger: .1, scrollTrigger: { trigger: '.quotes', start: 'top 85%', once: true } });
-    gsap.from('.pad', { rotate: -4, y: 40, opacity: 0, duration: .8, scrollTrigger: { trigger: '.list', start: 'top 75%', once: true } });
-  });
+  document.documentElement.classList.add('js');
+  const pad = n => String(n).padStart(2, '0'), d = new Date();
+  document.getElementById('date').textContent = `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}  ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const tick = () => { const t = new Date(); document.getElementById('clock').textContent = pad(t.getHours()) + ':' + pad(t.getMinutes()); };
+  tick(); setInterval(tick, 15000);
+  // barcode bars (decorative pattern from the phone number)
+  const svg = document.getElementById('bars'); let x = 0, s = '';
+  '6148990843'.split('').forEach((ch, i) => { const n = +ch + 2; for (let k = 0; k < 4; k++) { const w = ((n + k * i) % 3) + 1; if (k % 2 === 0) s += `<rect x="${x.toFixed(1)}" y="0" width="${(w * 2.2).toFixed(1)}" height="70" fill="#111"/>`; x += w * 2.2 + 1.6; } });
+  svg.setAttribute('viewBox', `0 0 ${x.toFixed(1)} 70`); svg.innerHTML = s;
+  // print each line as it reaches the slot
+  const lines = [...document.querySelectorAll('.p')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { lines.forEach(l => l.classList.add('on')); }
+  else { const io = new IntersectionObserver(es => { let delay = 0; es.forEach(e => { if (e.isIntersecting) { e.target.style.animationDelay = (delay += .04) + 's'; e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 25% 0px' });
+    lines.forEach(l => io.observe(l)); }
+  document.querySelectorAll('.thermal').forEach(i => i.addEventListener('click', () => i.classList.toggle('col')));
 })();
 </script>
 
