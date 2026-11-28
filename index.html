@@ -51,6 +51,7 @@ nav.top .wrap { display: flex; align-items: center; justify-content: space-betwe
   box-shadow: 0 20px 40px -24px rgba(0,0,0,.55); transform: perspective(900px) rotateX(6deg); }
 .sign .big { font: 400 clamp(40px, 7.4vw, 96px)/.95 var(--slab); color: var(--red); letter-spacing: .02em; text-shadow: 0 0 0 transparent; }
 .sign .big span { display: inline-block; }
+.sign .big .w { display: inline-block; white-space: nowrap; font-weight: 400; }
 .sign .small { font: 700 clamp(12px, 1.6vw, 17px) var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); margin-top: 8px; }
 .sign.lit .big span { color: #ff2a22; text-shadow: 0 0 18px rgba(255,60,40,.55); }
 .storefront { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: end; margin-top: 36px; }
@@ -233,7 +234,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   mb.addEventListener('click', () => { const o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
   dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { dr.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
   // the sign's letters, so they can light up one by one
-  const big = $('signBig'); big.innerHTML = [...big.textContent].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  const big = $('signBig'); big.innerHTML = big.textContent.split(' ').map(w => `<b class="w">${[...w].map(c => `<span>${c}</span>`).join('')}</b>`).join(' ');
   $('pad').addEventListener('submit', e => {
     e.preventDefault(); const f = e.target;
     const items = [...f.querySelectorAll('input[type=checkbox]:checked')].map(i => '- ' + i.value);
